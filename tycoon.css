@@ -1,0 +1,257 @@
+/* DuitKu Money Tycoon — tata letak & gaya (desktop: panel di kanan; HP: panel di bawah) */
+.ty{position:absolute;inset:0;display:block;background:linear-gradient(#bfe6ff,#e8f6ff);color:#111827;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter",system-ui,sans-serif;-webkit-user-select:none;user-select:none}
+.ty-main{position:absolute;inset:0;display:flex;min-width:0}
+.ty-view{position:relative;flex:1;min-width:0;min-height:0;overflow:hidden;touch-action:none}
+.ty-view canvas{display:block;touch-action:none;cursor:grab}
+.ty-view canvas:active{cursor:grabbing}
+.ty-hud{position:absolute;top:10px;left:10px;right:10px;display:flex;gap:8px;flex-wrap:wrap;pointer-events:none}
+.ty-pill{display:flex;align-items:center;gap:9px;padding:7px 14px 7px 8px;border-radius:999px;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);box-shadow:0 2px 12px rgba(0,0,0,.12),inset 0 0 0 .5px rgba(255,255,255,.7)}
+.ty-pill b{display:block;font-size:17px;font-weight:700;letter-spacing:-.01em;font-variant-numeric:tabular-nums;line-height:1.1}
+.ty-pill small{display:block;font-size:11px;color:#6b7280;line-height:1.2}
+.ty-ico{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(#ffe27a,#f5b301);color:#7a5200}
+.ty-ico svg{width:18px;height:18px}
+.ty-ico.pulse{animation:typulse .35s}@keyframes typulse{50%{transform:scale(1.25)}}
+.ty-ring{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#34c759 var(--p,0%),rgba(0,0,0,.1) 0)}
+.ty-ring b{width:25px;height:25px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:13px}
+.ty-xp{width:90px;height:5px;border-radius:9px;background:rgba(0,0,0,.1);overflow:hidden;margin-top:3px}
+.ty-xp i{display:block;height:100%;width:0;background:#34c759;border-radius:9px;transition:width .3s}
+.ty-score{padding:7px 16px}
+.ty-hint,.ty-banner{position:absolute;left:50%;transform:translateX(-50%);top:64px;padding:8px 16px;border-radius:14px;background:rgba(17,24,39,.82);color:#fff;font-size:13px;font-weight:600;max-width:88%;text-align:center;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.ty-banner{top:110px;background:linear-gradient(135deg,#ff9f0a,#ff375f)}
+.ty-hint[hidden],.ty-banner[hidden]{display:none}
+.ty-tools{position:absolute;left:10px;right:10px;bottom:10px;display:flex;gap:8px;align-items:center;pointer-events:none}
+.ty-tools>*{pointer-events:auto}
+.ty-tool{position:relative;display:flex;align-items:center;gap:7px;border:0;border-radius:999px;padding:10px 16px;font:600 14px inherit;font-family:inherit;color:#fff;background:linear-gradient(#ffb340,#ff9500);box-shadow:0 4px 14px rgba(255,149,0,.45);cursor:pointer;transition:transform .15s}
+.ty-tool:active{transform:scale(.94)}
+.ty-tool svg{width:18px;height:18px}
+.ty-tool em{font-style:normal;position:absolute;top:-6px;right:-4px;min-width:20px;height:20px;border-radius:10px;background:#ff3b30;color:#fff;font-size:11px;display:grid;place-items:center;padding:0 5px}
+.ty-tool em[hidden]{display:none}
+.ty-promo{background:linear-gradient(#bf5af2,#8e44ec);box-shadow:0 4px 14px rgba(142,68,236,.45)}
+.ty-promo.on{background:linear-gradient(#34c759,#28a745);box-shadow:0 4px 14px rgba(52,199,89,.5)}
+.ty-promo.cool{background:#8e8e93;box-shadow:none;opacity:.8}
+.ty-zoom{margin-left:auto;display:flex;flex-direction:column;border-radius:14px;overflow:hidden;background:rgba(255,255,255,.78);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.ty-zoom button{width:40px;height:38px;border:0;background:none;color:#0a84ff;display:grid;place-items:center;cursor:pointer}
+.ty-zoom button+button{border-top:.5px solid rgba(0,0,0,.12)}
+.ty-zoom svg{width:18px;height:18px}
+/* panel */
+.ty-panel{width:340px;flex:none;display:flex;flex-direction:column;background:rgba(246,246,248,.92);-webkit-backdrop-filter:blur(24px) saturate(1.8);backdrop-filter:blur(24px) saturate(1.8);border-left:.5px solid rgba(0,0,0,.15)}
+.ty-tabs{display:flex;gap:4px;margin:10px;padding:3px;border-radius:11px;background:rgba(118,118,128,.14)}
+.ty-tabs button{position:relative;flex:1;border:0;background:none;padding:7px 4px;border-radius:9px;font:600 13px inherit;font-family:inherit;color:#3c3c43;cursor:pointer}
+.ty-tabs button.on,.ty-tabs button[aria-selected=true]{background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.15);color:#000}
+.ty-tabs em{font-style:normal;margin-left:4px;background:#ff3b30;color:#fff;border-radius:9px;font-size:10px;padding:1px 6px}
+.ty-tabs em[hidden]{display:none}
+.ty-body{flex:1;overflow-y:auto;padding:2px 10px 16px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.ty-sec{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#6b7280;margin:12px 4px 6px}
+.ty-grid{display:flex;flex-direction:column;gap:8px}
+.ty-card,.ty-mis,.ty-det{display:flex;gap:11px;align-items:center;padding:10px;border-radius:14px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.ty-card.on{box-shadow:0 0 0 2px #0a84ff}
+.ty-card.lock{opacity:.55}
+.ty-card img{width:56px;height:56px;flex:none;border-radius:10px;background:#eef6ff;object-fit:contain}
+.ty-ico2{width:56px;height:56px;border-radius:12px;display:grid;place-items:center;background:#eef0f5;flex:none}
+.ty-ico2 svg{width:28px;height:28px}
+.ty-ci{flex:1;min-width:0}
+.ty-ci b{font-size:14px;display:block}
+.ty-ci small,.ty-mt small{display:block;font-size:11.5px;color:#6b7280;line-height:1.35;margin-top:1px}
+.ty-meta{display:flex;gap:10px;margin-top:5px;font-size:12px;font-weight:600;color:#3c3c43;flex-wrap:wrap}
+.ty-cost{display:inline-flex;align-items:center;gap:4px}
+.ty-cost svg{width:13px;height:13px;color:#f5a400}
+.ty-cost.short{color:#ff3b30}
+.ty-b,.btn.ty-go{flex:none;border:0;border-radius:999px;padding:8px 15px;font:600 13px inherit;font-family:inherit;background:rgba(10,132,255,.12);color:#0a84ff;cursor:pointer;transition:transform .12s,opacity .2s}
+.ty-b.pri,.btn.ty-go{background:#0a84ff;color:#fff}
+.ty-b.short{opacity:.5}
+.ty-b.lock,.ty-b:disabled{background:rgba(118,118,128,.14);color:#8e8e93;cursor:default}
+.ty-b.ghost{background:rgba(118,118,128,.14);color:#3c3c43}
+.ty-b.danger{color:#ff3b30}
+.ty-b:active{transform:scale(.94)}
+.ty-mis{align-items:center}.ty-mis.ok{box-shadow:0 0 0 2px #34c759}
+.ty-mt{flex:1;min-width:0}.ty-mt b{font-size:13.5px}
+.ty-bar{height:6px;border-radius:9px;background:rgba(0,0,0,.09);overflow:hidden;margin-top:6px}
+.ty-bar i{display:block;height:100%;background:linear-gradient(90deg,#34c759,#30d158);border-radius:9px;transition:width .3s}
+.ty-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0}
+.ty-stats>*{background:#fff;border-radius:12px;padding:10px;font-size:12px;color:#6b7280}
+.ty-stats b{display:block;color:#111827;font-size:15px}
+.ty-achs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ty-ach{background:#fff;border-radius:12px;padding:10px;opacity:.5;font-size:12px}
+.ty-ach.on{opacity:1;box-shadow:inset 0 0 0 1.5px #ffb340}
+.ty-medal{font-size:22px}
+.ty-note,.ty-fine{font-size:12px;color:#6b7280;margin:8px 4px;line-height:1.4}
+.ty-link{background:none;border:0;color:#0a84ff;font:600 13px inherit;font-family:inherit;cursor:pointer}
+.ty-det{flex-direction:column;align-items:stretch}
+.ty-dt{font-weight:700}.ty-big{font-size:22px;font-weight:800}.ty-count{font-variant-numeric:tabular-nums}
+.ty-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.ty-stock{font-size:12px;color:#6b7280}
+/* overlay */
+.ty-ov{position:absolute;inset:0;z-index:5;display:grid;place-items:center;padding:20px;background:rgba(0,0,0,.35);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.ty-ov[hidden]{display:none}
+.ty-oc{max-width:380px;width:100%;background:rgba(255,255,255,.96);border-radius:24px;padding:24px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.35);animation:tyin .3s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes tyin{from{transform:scale(.88);opacity:0}}
+.ty-oc h2{margin:10px 0 6px;font-size:21px;letter-spacing:-.02em}
+.ty-oc p,.ty-oc li{font-size:13.5px;color:#3c3c43;line-height:1.45}
+.ty-oc ul{text-align:left;padding-left:18px;margin:10px 0 16px}
+.ty-oi{width:60px;height:60px;border-radius:16px;margin:0 auto;display:grid;place-items:center;background:linear-gradient(#ffe27a,#f5b301)}
+.ty-oi svg{width:32px;height:32px}
+.ty-go{padding:11px 30px!important;font-size:15px!important}
+/* HP & layar sempit: panel di bawah */
+@media (max-width:760px){
+  .ty-main{flex-direction:column}
+  .ty-panel{width:auto;height:44%;border-left:0;border-top:.5px solid rgba(0,0,0,.15);border-radius:18px 18px 0 0;margin-top:-14px;position:relative;z-index:2}
+  .ty-view{flex:1 1 56%}
+  .ty-pill b{font-size:15px}.ty-xp{width:60px}
+  .ty-hud{gap:6px}.ty-pill{padding:5px 11px 5px 6px}
+  .ty-tools{bottom:24px}
+}
+@media (prefers-color-scheme:dark){html[data-theme=dark] .ty-panel{background:rgba(28,28,30,.92)}html[data-theme=dark] .ty-card,html[data-theme=dark] .ty-mis,html[data-theme=dark] .ty-det,html[data-theme=dark] .ty-stats>*,html[data-theme=dark] .ty-ach{background:#2c2c2e;color:#f2f2f7}html[data-theme=dark] .ty-ci b,html[data-theme=dark] .ty-stats b{color:#f2f2f7}html[data-theme=dark] .ty-tabs button{color:#ebebf5}html[data-theme=dark] .ty-tabs button.on{background:#636366;color:#fff}}
+
+/* v36 — polesan tampilan Money Tycoon */
+.ty-view { background: radial-gradient(120% 70% at 50% 0%, #fff6c9 0%, #9bd7ff 38%, #5db4f5 100%) !important; }
+.ty-pill { background: color-mix(in srgb, #fff 78%, transparent) !important; -webkit-backdrop-filter: blur(18px) saturate(1.6); backdrop-filter: blur(18px) saturate(1.6); border: .5px solid rgba(255,255,255,.7); box-shadow: 0 6px 18px -8px rgba(10,60,120,.45), inset 0 1px 0 rgba(255,255,255,.8) !important; }
+.ty-tool, .ty-promo { position: relative; overflow: hidden; box-shadow: 0 10px 22px -10px rgba(0,0,0,.5), inset 0 1.5px 0 rgba(255,255,255,.45) !important; transition: transform .25s cubic-bezier(.3,1.4,.5,1), filter .2s; }
+.ty-tool::after, .ty-promo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 35%, rgba(255,255,255,.35) 50%, transparent 65%); transform: translateX(-120%); animation: tyshine 4.5s ease-in-out infinite; pointer-events: none; }
+@keyframes tyshine { 0%, 70% { transform: translateX(-120%); } 100% { transform: translateX(120%); } }
+.ty-tool:hover, .ty-promo:hover { transform: translateY(-2px) scale(1.03); }
+.ty-card { transition: transform .25s cubic-bezier(.3,1.4,.5,1), box-shadow .25s; }
+.ty-card:not(.lock):hover { transform: translateY(-2px); box-shadow: 0 14px 28px -16px rgba(0,0,0,.4); }
+.ty-ico.pulse { filter: drop-shadow(0 0 8px rgba(255,200,0,.8)); }
+.ty-tabs button.on, .ty-tabs button[aria-selected=true] { box-shadow: 0 4px 12px -4px rgba(0,0,0,.25); }
+@media (prefers-reduced-motion: reduce) { .ty-tool::after, .ty-promo::after { animation: none; } }
+
+/* v37 — tombol bongkar & tombol sekunder terbaca di semua tema */
+.ty-b.ghost { background: rgba(120,120,128,.22) !important; color: #1c1c1e !important; }
+.ty-b[data-ty=sell] { background: rgba(255,59,48,.14) !important; color: #d70015 !important; box-shadow: inset 0 0 0 1px rgba(255,59,48,.35); font-weight: 700; }
+.ty-b[data-ty=sell]:active { background: rgba(255,59,48,.26) !important; }
+html[data-theme=dark] .ty-b.ghost, html[data-theme=dark] .ty-b.ghost { color: #f2f2f7 !important; background: rgba(235,235,245,.16) !important; }
+html[data-theme=dark] .ty-b[data-ty=sell] { background: rgba(255,69,58,.22) !important; color: #ff6961 !important; box-shadow: inset 0 0 0 1px rgba(255,105,97,.45); }
+@media (prefers-color-scheme: dark) { html:not([data-theme=light]) .ty-b.ghost { color: #f2f2f7 !important; background: rgba(235,235,245,.16) !important; } html:not([data-theme=light]) .ty-b[data-ty=sell] { background: rgba(255,69,58,.22) !important; color: #ff6961 !important; box-shadow: inset 0 0 0 1px rgba(255,105,97,.45); } }
+
+/* v41 — pesan tidak bertumpuk, lencana angka tepat di tengah */
+.ty-banner { top: 64px !important; z-index: 3; }
+.ty-banner small { display: block; margin-top: 2px; font-weight: 500; opacity: .92; }
+.ty-tabs em { display: inline-grid !important; place-items: center; min-width: 18px; height: 18px; padding: 0 5px !important; line-height: 1 !important; font-size: 11px !important; font-weight: 700; vertical-align: middle; margin-left: 5px !important; box-sizing: border-box; }
+
+/* v43 — panel Money Tycoon dirombak: warna mengikuti tema aplikasi, teks selalu terbaca */
+.ty { --ty-bg: #f4f6fb; --ty-card: #ffffff; --ty-t: #14161c; --ty-t2: #596070; --ty-sep: rgba(20,30,60,.10); --ty-fill: rgba(118,118,128,.14); --ty-acc: #0a84ff; --ty-ok: #1f9d55; }
+html[data-theme=dark] .ty { --ty-bg: #1b1c21; --ty-card: #26272d; --ty-t: #f4f5f8; --ty-t2: #a9aebb; --ty-sep: rgba(255,255,255,.10); --ty-fill: rgba(235,235,245,.14); --ty-acc: #4aa3ff; --ty-ok: #43d17a; }
+@media (prefers-color-scheme: dark) { html:not([data-theme=light]) .ty { --ty-bg: #1b1c21; --ty-card: #26272d; --ty-t: #f4f5f8; --ty-t2: #a9aebb; --ty-sep: rgba(255,255,255,.10); --ty-fill: rgba(235,235,245,.14); --ty-acc: #4aa3ff; --ty-ok: #43d17a; } }
+html body .ty-panel { background: var(--ty-bg) !important; color: var(--ty-t) !important; border-color: var(--ty-sep) !important; box-shadow: -18px 0 40px -28px rgba(0,0,0,.5); }
+html body .ty-panel b, html body .ty-panel h3, html body .ty-panel h4, html body .ty-panel p, html body .ty-panel span, html body .ty-panel div { color: inherit; }
+html body .ty-panel small, html body .ty-panel .ty-fine, html body .ty-panel .ty-note, html body .ty-panel .ty-stock { color: var(--ty-t2) !important; }
+html body .ty-panel .ty-note b { color: var(--ty-t) !important; display: block; margin-bottom: 2px; }
+html body .ty-panel .ty-card, html body .ty-panel .ty-mis, html body .ty-panel .ty-det, html body .ty-panel .ty-stats > *, html body .ty-panel .ty-ach, html body .ty-panel .ty-grid > div { background: var(--ty-card) !important; color: var(--ty-t) !important; box-shadow: 0 0 0 .5px var(--ty-sep), 0 6px 16px -12px rgba(0,0,0,.35) !important; border-radius: 16px; }
+html body .ty-panel .ty-card.on { box-shadow: 0 0 0 2px var(--ty-acc) !important; }
+html body .ty-panel .ty-card.lock { opacity: 1; }
+html body .ty-panel .ty-card.lock img { filter: grayscale(1) opacity(.55); }
+html body .ty-panel .ty-card.lock .ty-ci b { color: var(--ty-t2) !important; }
+html body .ty-panel .ty-mis.ok { box-shadow: 0 0 0 2px var(--ty-ok) !important; }
+html body .ty-panel .ty-ci b, html body .ty-panel .ty-mt b, html body .ty-panel .ty-stats b, html body .ty-panel .ty-ach b, html body .ty-panel .ty-grid b { color: var(--ty-t) !important; }
+html body .ty-panel .ty-card img, html body .ty-panel .ty-det > img { background: linear-gradient(160deg, #e8f4ff, #cfe9ff) !important; }
+html body .ty-panel .ty-sec { color: var(--ty-t) !important; text-transform: none; letter-spacing: 0; font-size: 13px; margin: 14px 2px 8px; }
+html body .ty-panel .ty-sec h4 { margin: 0 0 8px; font-size: 13px; font-weight: 700; display: flex; justify-content: space-between; align-items: center; color: var(--ty-t2) !important; text-transform: uppercase; letter-spacing: .05em; }
+html body .ty-panel .ty-count { background: var(--ty-fill); color: var(--ty-t) !important; border-radius: 999px; padding: 2px 9px; font-size: 12px; letter-spacing: 0; }
+/* tab */
+html body .ty-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; margin: 12px 12px 8px; padding: 3px; border-radius: 13px; background: var(--ty-fill) !important; }
+html body .ty-tabs button { display: inline-flex; align-items: center; justify-content: center; gap: 5px; padding: 8px 2px; font-size: 13px; color: var(--ty-t2) !important; background: none; border-radius: 10px; transition: background .2s, color .2s, box-shadow .2s; }
+html body .ty-tabs button.on, html body .ty-tabs button[aria-selected=true] { background: var(--ty-card) !important; color: var(--ty-t) !important; box-shadow: 0 1px 2px rgba(0,0,0,.18), 0 4px 10px -4px rgba(0,0,0,.25); }
+html body .ty-tabs em { margin: 0 !important; min-width: 18px; height: 18px; border-radius: 9px; line-height: 18px !important; padding: 0 5px !important; font: 700 11px/18px inherit !important; font-family: inherit !important; background: #ff3b30; color: #fff !important; display: inline-block !important; text-align: center; transform: none; vertical-align: baseline !important; }
+html body .ty-tabs em[hidden] { display: none !important; }
+/* tombol */
+html body .ty-panel .ty-b { background: color-mix(in srgb, var(--ty-acc) 16%, transparent); color: var(--ty-acc) !important; font-weight: 700; }
+html body .ty-panel .ty-b.pri { background: var(--ty-acc); color: #fff !important; box-shadow: 0 8px 18px -10px var(--ty-acc); }
+html body .ty-panel .ty-b.lock, html body .ty-panel .ty-b:disabled { background: var(--ty-fill); color: var(--ty-t2) !important; }
+html body .ty-panel .ty-b.ghost { background: var(--ty-fill) !important; color: var(--ty-t) !important; }
+html body .ty-panel .ty-b.danger { color: #ff453a !important; }
+html body .ty-panel .ty-link { color: var(--ty-acc); }
+/* detail bangunan */
+.ty-acts { display: grid !important; grid-template-columns: 1fr; gap: 8px; margin-top: 10px; }
+.ty-acts > .ty-b { width: 100%; padding: 11px 14px; text-align: center; border-radius: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.25; }
+.ty-acts > .ty-b small { color: inherit !important; opacity: .85; display: inline-flex; gap: 4px; align-items: center; font-weight: 600; }
+.ty-acts2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.ty-acts2 .ty-b { width: 100%; padding: 11px 8px; border-radius: 14px; text-align: center; }
+html body .ty-panel .ty-b.close { background: var(--ty-card) !important; color: var(--ty-t) !important; box-shadow: inset 0 0 0 1.5px var(--ty-sep); }
+html body .ty-panel .ty-b[data-ty=sell] { background: rgba(255,59,48,.14) !important; color: #d70015 !important; }
+html[data-theme=dark] body .ty-panel .ty-b[data-ty=sell] { color: #ff7a72 !important; }
+@media (prefers-color-scheme: dark) { html:not([data-theme=light]) body .ty-panel .ty-b[data-ty=sell] { color: #ff7a72 !important; } }
+/* prestasi */
+.ty-achs { grid-template-columns: 1fr !important; gap: 8px; }
+html body .ty-panel .ty-ach { opacity: 1 !important; display: flex; gap: 12px; align-items: center; padding: 11px 12px; }
+html body .ty-panel .ty-ach .ty-medal { width: 40px; height: 40px; flex: none; border-radius: 12px; display: grid; place-items: center; background: var(--ty-fill); color: var(--ty-t2); }
+html body .ty-panel .ty-ach.on .ty-medal { background: linear-gradient(145deg, #ffd666, #f59e0b); color: #5a3a00; box-shadow: 0 6px 14px -6px rgba(245,158,11,.8); }
+html body .ty-panel .ty-ach .ty-medal svg { width: 20px; height: 20px; }
+html body .ty-panel .ty-ach b { font-size: 13.5px; display: block; }
+html body .ty-panel .ty-ach small { font-size: 12px; display: block; margin-top: 1px; }
+html body .ty-panel .ty-ach:not(.on) b { color: var(--ty-t2) !important; }
+html body .ty-panel .ty-ach.on { box-shadow: 0 0 0 1.5px #f5b301, 0 8px 18px -12px rgba(245,158,11,.8) !important; }
+/* skor */
+html body .ty-panel .ty-big { display: grid; gap: 2px; padding: 18px 16px; margin-bottom: 10px; border-radius: 20px; text-align: center; color: #fff !important; background: linear-gradient(135deg, #0a84ff, #5e5ce6 60%, #bf5af2); box-shadow: 0 14px 28px -16px rgba(94,92,230,.9); font-size: inherit; }
+html body .ty-panel .ty-big small { color: rgba(255,255,255,.88) !important; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+html body .ty-panel .ty-big > b { color: #fff !important; font-size: 38px; font-weight: 800; letter-spacing: -.02em; line-height: 1.1; }
+html body .ty-panel .ty-big span { color: rgba(255,255,255,.9) !important; font-size: 12.5px; font-weight: 500; }
+html body .ty-panel .ty-big span b { color: #fff !important; }
+.ty-grid:has(> div > small) { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.ty-grid > div { padding: 11px 12px; }
+.ty-grid > div small { display: block; font-size: 11.5px; }
+.ty-grid > div b { font-size: 15px; display: block; margin-top: 2px; }
+/* HUD 4 pil */
+.ty-hud { display: grid !important; grid-template-columns: repeat(4, auto); justify-content: start; }
+.ty-pill { white-space: nowrap; }
+.ty-bld { padding: 7px 16px 7px 8px; }
+.ty-ico2s { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(#9ad0ff, #3b8cf0); color: #fff; }
+.ty-pill b i { font-style: normal; font-size: 11px; font-weight: 600; opacity: .6; margin-left: 1px; }
+.ty-pill, .ty-pill b { color: #14161c; }
+.ty-pill small { color: #596070 !important; }
+/* lencana Kumpulkan: di dalam tombol, tidak terpotong */
+.ty-tool em { position: static !important; min-width: 20px; height: 20px; padding: 0 6px; margin-left: 2px; border-radius: 10px; background: rgba(255,255,255,.96) !important; color: #c25a00 !important; font: 700 12px/20px inherit !important; font-family: inherit !important; display: inline-block !important; text-align: center; box-shadow: none; }
+.ty-tool em[hidden] { display: none !important; }
+@media (max-width: 760px) {
+  .ty-hud { grid-template-columns: 1fr 1fr; gap: 6px; right: auto; width: min(100% - 20px, 330px); }
+  .ty-pill { padding: 5px 10px 5px 6px; min-width: 0; }
+  .ty-pill b { font-size: 14px; }
+  .ty-ico, .ty-ico2s { width: 26px; height: 26px; }
+  .ty-ico svg { width: 16px; height: 16px; }
+  .ty-xp { width: 56px; }
+  .ty-hint, .ty-banner { top: 100px !important; }
+  html body .ty-panel .ty-big > b { font-size: 32px; }
+}
+@media (min-width: 761px) { .ty-hud { gap: 8px; } }
+html body .ty-panel .ty-ach { display: flex !important; align-content: center; gap: 12px !important; padding: 11px 12px !important; }
+html body .ty-panel .ty-ach > div:not(.ty-medal) { display: block; min-width: 0; }
+html body .ty-panel .ty-ach > .ty-medal { display: grid; }
+.ty-hint, .ty-banner { width: max-content; max-width: calc(100% - 28px) !important; box-sizing: border-box; }
+@media (max-width: 760px) { .ty-panel { height: 46%; } .ty-hud { width: min(100% - 20px, 300px); } }
+html body .ty-panel .ty-det { flex-direction: row !important; align-items: center !important; gap: 14px; padding: 12px; background: var(--ty-card); margin-bottom: 4px; }
+html body .ty-panel .ty-det > img { width: 76px; height: 76px; flex: none; border-radius: 16px; object-fit: contain; }
+html body .ty-panel .ty-dt { min-width: 0; font-weight: 400; }
+html body .ty-panel .ty-dt h3 { margin: 0 0 3px; font-size: 17px; font-weight: 750; letter-spacing: -.01em; }
+html body .ty-panel .ty-dt p { margin: 0; font-size: 12.5px; line-height: 1.4; font-weight: 400; color: var(--ty-t2) !important; }
+html body .ty-panel .ty-stock { margin: 6px 2px 2px; display: block; }
+html body .ty-panel .ty-stock b { color: var(--ty-t) !important; }
+.ty-stats { grid-template-columns: repeat(3, 1fr) !important; }
+.ty-stats > * { padding: 9px 10px !important; }
+.ty-stats > * b { font-size: 13.5px !important; }
+
+/* v44 — HUD satu baris di HP, tombol bawah lebih kecil & lebih rendah, tombol putar kiri */
+.ty-rl svg { transform: scaleX(-1); }
+@media (min-width: 761px) { .ty-tools { bottom: 4px; } .ty-tool { padding: 8px 14px; font-size: 13px; } }
+@media (max-width: 760px) {
+  .ty-hud { grid-template-columns: 1.05fr 1.1fr .8fr 1fr !important; gap: 4px !important; left: 6px !important; right: 6px !important; width: auto !important; top: 6px !important; }
+  .ty-pill { padding: 4px 8px 4px 5px !important; gap: 5px !important; min-width: 0; border-radius: 14px; }
+  .ty-pill b { font-size: 12.5px !important; }
+  .ty-pill small { font-size: 9px !important; white-space: nowrap; }
+  .ty-ico, .ty-ico2s { width: 20px !important; height: 20px !important; flex: none; }
+  .ty-ico svg, .ty-ico2s svg { width: 12px !important; height: 12px !important; }
+  .ty-ring { width: 24px !important; height: 24px !important; flex: none; } .ty-ring b { width: 18px !important; height: 18px !important; font-size: 10.5px !important; }
+  .ty-xp { width: 100% !important; min-width: 34px; height: 4px !important; margin-top: 2px !important; }
+  .ty-lvl small { display: none; } .ty-lvl > div:last-child { flex: 1; min-width: 0; }
+  .ty-score { padding: 4px 8px !important; flex-direction: column; align-items: flex-start; gap: 0 !important; }
+  .ty-pill b i { font-size: 9px !important; }
+  .ty-hint, .ty-banner { top: 46px !important; font-size: 12px !important; padding: 6px 12px !important; }
+  .ty-tools { bottom: 8px !important; left: 8px !important; right: 8px !important; gap: 6px !important; }
+  .ty-tool { padding: 6px 11px !important; font-size: 12px !important; gap: 5px !important; } .ty-tool svg { width: 14px !important; height: 14px !important; }
+  .ty-tool em { min-width: 16px !important; height: 16px !important; font-size: 10.5px !important; line-height: 16px !important; }
+  .ty-zoom { border-radius: 12px; } .ty-zoom button { width: 34px !important; height: 30px !important; } .ty-zoom svg { width: 15px !important; height: 15px !important; }
+}
+/* v45 — tombol bawah benar-benar di dasar; kolom zoom tidak tertutup panel */
+.ty-tools { align-items: flex-end !important; }
+@media (max-width: 760px) { .ty-tools { bottom: 22px !important; } .ty-zoom button { height: 28px !important; } }
+@media (min-width: 761px) { .ty-tools { bottom: 2px !important; } }
+
+/* v46: tombol Klaim/Hadiah di Misi seragam */
+html body .ty-panel .ty-mis > .ty-b { flex: none !important; width: 112px !important; min-width: 112px !important; height: 40px !important; padding: 0 10px !important; display: inline-flex !important; align-items: center !important; justify-content: center !important; white-space: nowrap !important; font-size: 14px !important; border-radius: 12px !important; text-align: center !important; }
